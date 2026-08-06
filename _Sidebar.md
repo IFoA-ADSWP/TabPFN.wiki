@@ -1,12 +1,19 @@
 **Navigation**
 
 - [← Home](Home)
+- [Findings-Overview](Findings-Overview)
+- [Reproduction-Guide](Reproduction-Guide)
+- [Codebase-Overview](Codebase-Overview)
+- [Findings-Report-Index](Findings-Report-Index)
+
+**Backlog**
+
 - [Maintenance-Backlog](Maintenance-Backlog)
-- [Production-Readiness-Audit](Production-Readiness-Audit)
 - [Tier-1-Critical](Tier-1-Critical)
 - [Tier-2-Important](Tier-2-Important)
 - [Tier-3-Polish](Tier-3-Polish)
+- [Production-Readiness-Audit](Production-Readiness-Audit)
 
 **Status**
 
-Last updated: 2026-07-15. Wiki mirrors the `docs/MAINTENANCE_BACKLOG.md` in the repo.
+Last updated: 2026-08-06. Findings current as of the 2026-08 frontier-era verdict (`v3_default`, tabpfn-client 0.3.3).

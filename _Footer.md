@@ -1,5 +1,5 @@
 # Footer
 
-This wiki is the canonical source for the maintenance backlog. The same content lives in `docs/MAINTENANCE_BACKLOG.md` in the repo, which is updated alongside code changes.
+This wiki is the working group's knowledge base: findings, codebase navigation, and reproduction instructions. The task backlog lives here because GitHub issues are disabled on the repo ([Maintenance-Backlog](Maintenance-Backlog)). Research evidence lives in the repo under `docs/reports/` and `docs/analyses/` — the [Findings-Report-Index](Findings-Report-Index) links out to it.
 
 [← Home](Home)
