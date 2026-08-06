@@ -31,7 +31,7 @@ where the report records it. TabPFN n_params is the settled constant 10,000,000 
 | ausprivauto0405_vehvalue | 67,856 | VehValue (RMSE) | continuous | 0.71162 ± 0.01246 | **on frontier, best** | lgbm 0.71645 (3,100) | poissonglm 1.00932 (7); +41.8% | WIN (within SE of lgbm) |
 | norauto | 184,000 | NbClaim (log loss) | 4.6% pos | 0.17619 ± 0.00061 | on frontier (fold-noise tie) | lgbm 0.17518 (3,100) | logisticglm 0.17846 (6); +1.9% | TIE |
 | bemtl97 | 163,212 | claim (log loss) | 11.2% pos | 0.34279 ± 0.00057 | on frontier (fold-noise tie) | lgbm 0.34177 (3,100) | lr 0.34270 (11); +0.3% | TIE |
-| ausprivauto0405 | 67,856 | ClaimOcc (log loss) | 6.8% pos | 0.24026 ± 0.00037 | **off frontier** | logisticglm 0.23947 (7) | GLM is the best; 0.0% | DOMINATED |
+| ausprivauto0405 | 67,856 | ClaimOcc (log loss) | 6.8% pos | 0.24026 ± 0.00037 | **off frontier** | logisticglm 0.23947 (7) | GLM is best on log loss; 0.0% | GLM-captured (retracted §14.11.3 — calibration tie, TabPFN best AUC of suite) |
 | spanish_motor_freq | 53,502 | N_claims_year (Poisson dev) | 11.1% >0 | 0.98764 ± 0.01624 | **off frontier** | lgbm 0.89157 (3,100) | poissonglm 1.01250 (21); null dev 1.0123 — GLM at the intercept floor; +13.6% vs lgbm | DOMINATED |
 | spanish_motor_severity | 53,502 | log1p cost (RMSE) | continuous | 1.88616 ± 0.01165 | **off frontier** (5th of 8) | lgbm 1.83719 (3,100) | ols 1.87810 (21); +2.2% | DOMINATED |
 | bemtl97_amount | 163,212 | log1p amount (RMSE) | ~89% zero mass | 0.72825 ± 0.01057 | **off frontier** | lgbm 0.48499 (3,100) | ols 0.70799 (12); +46.0% | DOMINATED |
@@ -62,15 +62,18 @@ signal (Spanish freq: Poisson GLM at the null floor). Classify each dataset:
   spanish_freq (+13.6%), spanish_severity (+2.2%), bemtl97_amount (+46.0%),
   freMTPL2freq (+10.3%).
 - **(b) GLM-captured** — linear floor within ~2% of achievable: norauto (+1.9%),
-  bemtl97 (+0.3%), ausprivauto0405 (0.0%, GLM is best), eudirectlapse (0.0%, LR is best).
+  bemtl97 (+0.3%), ausprivauto0405 (0.0%, GLM is best on log loss; TabPFN best AUC, §14.11.3), eudirectlapse (0.0%, LR is best).
 
 **Result — the hypothesis is half-right, and the freq example misreads its own evidence.**
 
-*Confirmed direction (b): when GLMs already capture the signal, TabPFN has no edge — in
-every one of the four GLM-captured tasks.* ausprivauto0405 is TabPFN's only outright
-frontier domination (7-param logisticglm beats it beyond SE, §14.7); eudirectlapse goes
-to LR all 5 folds (§14.10); norauto and bemtl97 reduce TabPFN to a beyond-SE fold-noise
-tie (§14.6, §14.3). GLM gap ≈ 0 ⇒ no TabPFN win, in 4/4 cases.
+*Confirmed direction (b): when GLMs already capture the signal, TabPFN has no edge on
+log loss/calibration — but holds a significant AUC ranking edge on 2 of the 4
+GLM-captured tasks (norauto, bemtl97; ausprivauto0405 at +1.5 SE, §14.11.3).*
+ausprivauto0405 was TabPFN's only outright frontier domination (7-param logisticglm
+beats it beyond SE on log loss, §14.7; retracted on the full metric set, §14.11.3);
+eudirectlapse goes to LR all 5 folds (§14.10); norauto and bemtl97 reduce TabPFN to a
+beyond-SE fold-noise tie on log loss (§14.6, §14.3). GLM gap ≈ 0 ⇒ no log-loss win, in
+4/4 cases.
 
 *Contradicted direction (a): thin signal is necessary but NOT sufficient — 4 of the 10
 thin-signal tasks lose, and they include Spanish freq, the issue's own example.* Spanish
@@ -96,11 +99,13 @@ extracts the signal that linear models miss, at parity or better with the trees:
 - **Wins (6/6):** GLM gap large AND (classification/lapse axis — coil2000, bemtl16,
   uslapseagent, spanish_lapse — or severity at ≤68K rows — ausautoBI8999 22K,
   vehvalue 67.9K). TabPFN leads beyond SE on 5 of the 6 (vehvalue is the within-SE tie).
-- **Losses (6/6):** GLM gap ≈ 0 (ausprivauto0405, eudirectlapse) or fold-noise tie
+- **Losses (6/6, log-loss axis):** GLM gap ≈ 0 (ausprivauto0405, eudirectlapse) or fold-noise tie
   (norauto, bemtl97) — 4/4 GLM-captured tasks — plus the tree-only-signal tasks:
   both frequency tasks (spanish_freq, freMTPL2freq) and zero-inflated severity at 163K
   (bemtl97_amount), where TabPFN cannot beat even the GLM floor (spanish_sev, +2.2% gap,
-  also loses — 5th of 8, worse than ols).
+  also loses — 5th of 8, worse than ols). §14.11 rescope: of the 4 GLM-captured tasks,
+  TabPFN holds a significant AUC ranking edge on 2 (norauto, bemtl97; ausprivauto0405 at
+  +1.5 SE) — the loss count reflects the log-loss axis only.
 
 Consistency check with the size axis: all five off-frontier frontier datasets are ≥53.5K
 rows (money chart docstring), but ≥53.5K is the *onset* zone, not a death zone — bemtl16
@@ -115,15 +120,18 @@ won every classification task tested (8/9 sweep cells including the two full-siz
 > achievable — best LR/GLM ≥ ~3% behind the best model (or ≥ ~0.05 AUC): that condition
 > holds for every TabPFN win (coil2000, bemtl16, uslapseagent, ausautoBI8999,
 > vehvalue; Spanish lapse LR 0.684 vs TabPFN 0.7553).
-> **Expect otherwise:** TabPFN dominated on the trade-off at scale — every off-frontier
-> frontier point sits at ≥53.5K rows (`plot_money_chart.py`) — with no edge when the GLM
-> floor already sits within ~2% of achievable (ausprivauto0405, eudirectlapse, norauto,
-> bemtl97: GLM gap ≈ 0 ⇒ no win in 4/4), and no edge on frequency targets at scale even
+> **Expect otherwise:** TabPFN loses the accuracy-per-complexity trade-off at scale —
+> every off-frontier frontier point sits at ≥53.5K rows (`plot_money_chart.py`) — with no
+> *log-loss* edge when the GLM floor already sits within ~2% of achievable
+> (ausprivauto0405, eudirectlapse, norauto, bemtl97: GLM gap ≈ 0 ⇒ no log-loss win in
+> 4/4; §14.11 adds AUC ranking edges in 3 of those 4, significant on norauto and bemtl97),
+> and no edge on frequency targets at scale even
 > when the GLM floor is weak, because there the signal is tree-extractable only (Spanish
 > freq: LGBM 0.8916 vs TabPFN 0.9876, Poisson GLM at the 1.0123 null floor; freMTPL2freq
-> at 678K rows). Between the two regimes, prefer the GLM: the 11–86-param GLM family is
-> never dominated on any dataset (§14.4), and on frequency it is statistically
-> indistinguishable from TabPFN at 21 params (§14.9).
+> at 678K rows). Between the two regimes, prefer the GLM for pricing/calibration: the
+> 11–86-param GLM family is never dominated on any dataset (§14.4, log-loss axis), and on
+> frequency it is statistically indistinguishable from TabPFN at 21 params (§14.9). For
+> risk-ranking, TabPFN's AUC is #1 on every classification dataset (§14.11).
 
 ## 4. Caveats
 
@@ -158,7 +166,8 @@ won every classification task tested (8/9 sweep cells including the two full-siz
   pattern + v3 correction), §13.2 (sweep table), §14.1 (protocol, D3 rule, 10M-param
   constant), §14.2/§14.3 (frontier results + narratives), §14.4 (actuary takeaways),
   §14.6 (norauto), §14.7 (ausprivauto0405, bemtl16), §14.8 (regression Phase 2),
-  §14.9 (Spanish freq), §14.10 (5-fold lapse + Spanish severity).
+  §14.9 (Spanish freq), §14.10 (5-fold lapse + Spanish severity), §14.11 (AUC/Brier
+  rescore, DOMINATED retraction).
 - Frontier CSVs: `scripts/eval/insurance_benchmark_v1/frontier_results_*.csv` (12
   datasets: 6 classification + 4 regression + Spanish freq + Spanish severity).
 - Sweep: `scripts/eval/insurance_benchmark_v1/home_turf_sweep_results.csv`.

@@ -11,7 +11,7 @@ One-page answer to the question: **Is TabPFN worth adopting for insurance modeli
 | Small data (≤5K rows) | Wins 8/9 size-sweep cells | Use it |
 | Lapse classification and premium regression | Spanish lapse AUC 0.7553 vs 0.7500 (5/5 folds); premium RMSE 19.07 vs 81.8 | Use it, validated on your own book |
 | Large datasets (50K+ rows) | Off the parsimony frontier 5 of 12 — all at scale (log-loss axis); but AUC #1 of 9 methods on all 6 classification datasets, incl. 163K–184K rows (§14.11) | For risk-ranking: use it; for parsimony-sensitive/pricing: GBDT/GLM |
-| Risk-ranking (classification) | AUC #1 on all 6 datasets; deltas +0.006 to +0.033 over best GLM (three ≥2.5 SE); Brier never significantly worse | Use it for triage/targeting |
+| Risk-ranking (classification) | AUC #1 on all 6 datasets; deltas +0.006 to +0.033 over best GLM (five ≥2.5 SE); Brier never significantly worse | Use it for triage/targeting |
 | Regulator-facing simplicity | 21-param GLMs within noise of the 10M-param model | Prefer the simple model |
 
 ## How we tested it
@@ -42,7 +42,7 @@ Earlier generations could effectively attend to only ~1K training rows, a contex
 
 > **Adopt default TabPFN (v3)** when data is scarce — ≤ ~5K training rows (8/9 size-sweep cells won, §13.2) — **or** on classification/lapse-style tasks where the linear floor is far from achievable: best LR/GLM ≥ ~3% behind the best model, or ≥ ~0.05 AUC gap. Every TabPFN win satisfies this — coil2000, bemtl16, uslapseagent, ausautoBI8999, vehvalue, and Spanish lapse (LR 0.684 vs TabPFN 0.7553, 5/5 folds, §14.10).
 >
-> **Otherwise, on the accuracy-per-complexity trade-off at scale** (≥ ~50K rows, log-loss axis): every off-frontier point sits at ≥53.5K rows (money chart); no *log-loss* edge when the GLM floor is within ~2% of achievable (ausprivauto0405, eudirectlapse, norauto, bemtl97 — GLM gap ≈ 0, 0/4 log-loss wins — though §14.11 shows significant AUC ranking edges in 3 of those 4, norauto/bemtl97/ausprivauto0405); and no edge on frequency targets at scale even with a weak GLM floor, because the signal there is tree-extractable only (Spanish freq: LGBM 0.8916 vs TabPFN 0.9876, Poisson GLM at the 1.0123 null floor, §14.9; freMTPL2freq at 678K rows, §14.8).
+> **Otherwise, on the accuracy-per-complexity trade-off at scale** (≥ ~50K rows, log-loss axis): every off-frontier point sits at ≥53.5K rows (money chart); no *log-loss* edge when the GLM floor is within ~2% of achievable (ausprivauto0405, eudirectlapse, norauto, bemtl97 — GLM gap ≈ 0, 0/4 log-loss wins — though §14.11 shows AUC ranking edges in 3 of those 4, significant on 2: norauto, bemtl97; ausprivauto0405 +1.5 SE); and no edge on frequency targets at scale even with a weak GLM floor, because the signal there is tree-extractable only (Spanish freq: LGBM 0.8916 vs TabPFN 0.9876, Poisson GLM at the 1.0123 null floor, §14.9; freMTPL2freq at 678K rows, §14.8).
 >
 > **Between the regimes, prefer the GLM for pricing/calibration**: the 11–86-param GLM family is never dominated on any dataset (§14.4, log-loss axis), and it is statistically indistinguishable from TabPFN on frequency at 21 params (§14.9). For risk-ranking, TabPFN's AUC is #1 on every classification dataset (§14.11).
 
