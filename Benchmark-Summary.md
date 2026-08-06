@@ -33,6 +33,7 @@ Earlier generations could effectively attend to only ~1K training rows, a contex
 ## Caveats
 
 - The `bemtl97` label-leak dataset is excluded; all frontier results use the leak-fixed version (§6 of the master report).
+- **Known exception:** `eudirectlapse` remains a genuine classification loss (AUC 0.6101 vs 0.6260, additive-lapse structure) — disclosed, not hidden (§14.10).
 - The `vehvalue` discrepancy between the v1 baseline and the frontier run is protocol-specific, not a stable property of the model.
 - The lapse leaderboard's ELO lead is partly carried by the premium-regression task — an artifact of the task mix, not pure lapse skill.
 
