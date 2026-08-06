@@ -60,9 +60,8 @@ probability level (calibration) matters; AUC ignores the bulk entirely and reads
 the ordering at the top. Brier sits between. On near-balanced data the bulk *is* the
 signal — all three metrics read the same rows and they agree.
 
-Our 6-dataset focused-imbalance pilot shows all three regimes in one table. Deltas
-are vs the best GLM on each dataset, from the pilot + rescore outputs
-(`focused_imbalance_results.csv`, `focused_imbalance_logloss.csv`; per-fold,
+Our 6-dataset rescore shows all three regimes in one table. Deltas are vs the best GLM
+on each dataset, from the §14.11 rescore of `frontier_results_*.csv` (per-fold,
 unpaired SEs — folds are paired in reality, so significance is conservative).
 
 | dataset | pos rate | Δ log loss vs best GLM | Δ AUC vs best GLM | Δ Brier vs best GLM |
@@ -113,8 +112,9 @@ Two consequences for our workload:
 
 - Wiki: [Benchmark-Summary](Benchmark-Summary) (one-page verdict),
   [Adoption-Guidance](Adoption-Guidance) (regime/decision rule)
-- Local: `docs/analyses/metrics_explained.md` (this page),
-  `docs/analyses/regime_characterization.md`, master report
-  `docs/analyses/tabpfn_vs_gbdt_baselines_finetuning.md` (§14)
-- Evidence: `scripts/eval/insurance_benchmark_v1/focused_imbalance_results.csv`
-  (per-fold AUC), `focused_imbalance_logloss.csv` (per-fold log loss + Brier)
+- Local: `docs/analyses/regime_characterization.md`, master report
+  `docs/analyses/tabpfn_vs_gbdt_baselines_finetuning.md` (§14.11),
+  and the earlier focused-imbalance pilot (`focused_imbalance_results.csv`)
+- Evidence: `scripts/eval/insurance_benchmark_v1/frontier_results_*.csv`
+  (per-fold AUC/Brier/log loss, §14.11), `focused_imbalance_logloss.csv`
+  (per-fold log loss + Brier, earlier pilot)

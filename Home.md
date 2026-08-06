@@ -6,7 +6,7 @@ The working repo is [IFoA-ADSWP/TabPFN](https://github.com/IFoA-ADSWP/TabPFN). T
 
 ## Bottom line (2026-08)
 
-> **TabPFN is a small-data specialist, not a general insurance engine.** It wins where data is scarce (≤ ~5K rows) or where the linear-model floor is ≥ ~3% behind the best model — and it is dominated at scale (≥ ~50K rows). Do not adopt it as a default GLM replacement. Full evidence on the [Findings-Overview](Findings-Overview).
+> **TabPFN is the best risk-ranking model in our suite — AUC #1 over GLMs, LightGBM, CatBoost, XGBoost and RF on all six canonical classification datasets, at production scale (up to 184K rows) as well as small data, with calibration (Brier) never significantly worse and log loss better or tied (2026-08-06 §14.11 AUC/Brier rescore).** It is data-efficient where data is scarce (8/9 size-sweep wins) and wins the business case wherever the question is *which* policies are risky: underwriting triage, lapse propensity, claim/no-claim targeting. It is not the default for pricing/regression targets (severity, frequency, amount), where GBDTs win, and the 7–14-parameter GLM stays the defensible default where a fitted-coefficient story is required. Known exception: eudirectlapse remains a genuine classification loss (AUC 0.6101 vs 0.6260). Full evidence on the [Findings-Overview](Findings-Overview).
 
 ## What's in this wiki
 

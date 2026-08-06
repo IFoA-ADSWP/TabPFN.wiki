@@ -16,4 +16,4 @@
 
 **Status**
 
-Last updated: 2026-08-06. Findings current as of the 2026-08 frontier-era verdict (`v3_default`, tabpfn-client 0.3.3).
+Last updated: 2026-08-06. Findings current as of the 2026-08 frontier-era verdict (`v3_default`, tabpfn-client 0.3.3) and the 2026-08-06 §14.11 AUC/Brier rescore (TabPFN AUC #1 on all 6 classification datasets).
