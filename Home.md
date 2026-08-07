@@ -16,7 +16,7 @@ The working repo is [IFoA-ADSWP/TabPFN](https://github.com/IFoA-ADSWP/TabPFN). T
 | [Findings-Overview](Findings-Overview) | The verdict and the evidence behind it ("so what" for actuaries) |
 | [Findings-Report-Index](Findings-Report-Index) | Every report and analysis in the repo, with links and one-line summaries |
 | [Reproduction-Guide](Reproduction-Guide) | How to set up the two environments and rerun the pipeline |
-| [Maintenance-Backlog](Maintenance-Backlog) | The task backlog (GitHub issues are disabled on the repo) |
+| [Maintenance-Backlog](Maintenance-Backlog) | The task backlog, mirrored from [GitHub Issues](https://github.com/IFoA-ADSWP/TabPFN/issues) (issues are enabled — this page is the wiki-side view) |
 | [Tier-1-Critical](Tier-1-Critical) / [Tier-2-Important](Tier-2-Important) / [Tier-3-Polish](Tier-3-Polish) | Backlog items by priority |
 | [Production-Readiness-Audit](Production-Readiness-Audit) | Original audit findings |
 
