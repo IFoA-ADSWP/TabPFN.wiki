@@ -11,7 +11,7 @@ One-page answer to the question: **Is TabPFN worth adopting for insurance modeli
 | Small data (≤5K rows) | Wins 8/9 size-sweep cells | Use it |
 | Lapse classification and premium regression | Spanish lapse AUC 0.7553 vs 0.7500 (5/5 folds); premium RMSE 19.07 vs 81.8 | Use it, validated on your own book |
 | Large datasets (50K+ rows) | Off the parsimony frontier 5 of 12 — all at scale (log-loss axis); but AUC #1 of 9 methods on all 6 classification datasets, incl. 163K–184K rows (§14.11) | For risk-ranking: use it; for parsimony-sensitive/pricing: GBDT/GLM |
-| Risk-ranking (classification) | AUC #1 on all 6 datasets; deltas +0.006 to +0.033 over best GLM (five ≥2.5 SE); Brier never significantly worse | Use it for triage/targeting |
+| Risk-ranking (classification) | AUC #1 on all 6 datasets; deltas +0.006 to +0.033 over best GLM (five ≥2.5 SE); Brier never significantly worse; PR AUC also #1 on all 6 (paired-significant 5/6); top-decile lift dataset-dependent (4/6 rank 1) | Use it for triage/targeting — validate top-decile behaviour on your own book |
 | Regulator-facing simplicity | 21-param GLMs within noise of the 10M-param model | Prefer the simple model |
 
 ## How we tested it
@@ -22,6 +22,7 @@ We built a custom benchmark on real insurance datasets — claims, lapse, freque
 
 - **Size sweep** — TabPFN wins 8/9 cells at ≤5K rows; the small-data regime is real (and data-efficiency is a secondary strength, not the identity).
 - **AUC/Brier rescore (§14.11)** — TabPFN has the best AUC of all 9 methods on all 6 classification datasets, with Brier never significantly worse; log loss better or tied vs the best GLM.
+- **Ranking robustness (§14.12)** — PR AUC confirms #1 on all 6 (paired-significant 5/6); every AUC edge significant under paired fold tests; stable across 3 split seeds. Top-decile lift is the honest caveat: rank 1 on 4/6, significant on 2/6 — the edge concentrates mid-rank, so validate triage cutoffs on your own book.
 - **Parsimony frontier** — on the frontier for 7 of 12 datasets (log-loss axis), but off it 5× at scale; 21-param GLMs sit within noise of the 10M-param model.
 - **Regression** — the lead does not survive at scale: wins `ausautoBI8999`, ties `vehvalue`, loses the rest.
 - **Lapse** — a real win at 5-fold: AUC 0.7553 vs 0.7500 on Spanish motor (wins all 5 folds), plus the premium-regression win.
