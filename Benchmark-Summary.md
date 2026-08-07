@@ -11,7 +11,7 @@ One-page answer to the question: **Is TabPFN worth adopting for insurance modeli
 | Small data (≤5K rows) | Wins 8/9 size-sweep cells | Use it |
 | Lapse classification and premium regression | Spanish lapse AUC 0.7553 vs 0.7500 (5/5 folds); premium RMSE 19.07 vs 81.8 | Use it, validated on your own book |
 | Large datasets (50K+ rows) | Off the parsimony frontier 5 of 12 — all at scale (log-loss axis); but AUC #1 of 9 methods on all 6 classification datasets, incl. 163K–184K rows (§14.11) | For risk-ranking: use it; for parsimony-sensitive/pricing: GBDT/GLM |
-| Risk-ranking (classification) | AUC #1 on all 6 datasets; deltas +0.006 to +0.033 over best GLM (five ≥2.5 SE); Brier never significantly worse; PR AUC also #1 on all 6 (paired-significant 5/6); top-decile lift dataset-dependent (4/6 rank 1) | Use it for triage/targeting — validate top-decile behaviour on your own book |
+| Risk-ranking (classification) | AUC #1 on all 6 datasets; deltas +0.006 to +0.033 over best GLM (five ≥2.5 SE); Brier never significantly worse (two ~1e-4 exceptions vs tuned/engineered baselines, §14.13); PR AUC also #1 on all 6 (paired-significant 5/6); top-decile lift dataset-dependent (4/6 rank 1); **AUC/PR-AUC stay #1 of 14 methods vs tuned/engineered classical baselines** (§14.13) | Use it for triage/targeting — validate top-decile behaviour on your own book |
 | Regulator-facing simplicity | 21-param GLMs within noise of the 10M-param model | Prefer the simple model |
 
 ## How we tested it
@@ -23,6 +23,7 @@ We built a custom benchmark on real insurance datasets — claims, lapse, freque
 - **Size sweep** — TabPFN wins 8/9 cells at ≤5K rows; the small-data regime is real (and data-efficiency is a secondary strength, not the identity).
 - **AUC/Brier rescore (§14.11)** — TabPFN has the best AUC of all 9 methods on all 6 classification datasets, with Brier never significantly worse; log loss better or tied vs the best GLM.
 - **Ranking robustness (§14.12)** — PR AUC confirms #1 on all 6 (paired-significant 5/6); every AUC edge significant under paired fold tests; stable across 3 split seeds. Top-decile lift is the honest caveat: rank 1 on 4/6, significant on 2/6 — the edge concentrates mid-rank, so validate triage cutoffs on your own book.
+- **Tuned/engineered baselines (§14.13)** — the finality test: tuned/feature-engineered classical baselines (incl. an engineered-feature GLM) leave AUC and PR AUC **#1 of 14 methods on all 6 datasets**; no baseline beats TabPFN (paired p<0.05). Two tiny calibration exceptions: Brier on ausprivauto0405 (linear family) and bemtl97 (LGBM), both ~1e-4; log-loss caveat extends to ausprivauto0405 (linear family edges, p<0.05). TabFM closed out — not run (OOM on this hardware; non-commercial weights).
 - **Parsimony frontier** — on the frontier for 7 of 12 datasets (log-loss axis), but off it 5× at scale; 21-param GLMs sit within noise of the 10M-param model.
 - **Regression** — the lead does not survive at scale: wins `ausautoBI8999`, ties `vehvalue`, loses the rest.
 - **Lapse** — a real win at 5-fold: AUC 0.7553 vs 0.7500 on Spanish motor (wins all 5 folds), plus the premium-regression win.
@@ -53,7 +54,7 @@ Earlier generations could effectively attend to only ~1K training rows, a contex
 
 ## What's next
 
-The two open questions are settled: the 5-fold lapse re-run confirms the Spanish win, and the Spanish severity frontier is done. Future work: fine-tuned TabPFN inside the parsimony frontier; other foundation models (TabFM was dropped for out-of-memory — revisit on smaller data); and version re-runs — the model is pinned to `v3_default`, so re-runs are reproducible.
+The two open questions are settled: the 5-fold lapse re-run confirms the Spanish win, and the Spanish severity frontier is done. Tuned/engineered classical baselines are now tested and do not change the verdict (§14.13). Future work: fine-tuned TabPFN inside the parsimony frontier; other foundation models (TabFM closed out: not run — OOM on this hardware and non-commercial weights, §14.13); and version re-runs — the model is pinned to `v3_default`, so re-runs are reproducible.
 
 ## References
 
