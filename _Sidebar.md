@@ -16,4 +16,4 @@
 
 **Status**
 
-Last updated: 2026-08-06. Findings current as of the 2026-08 frontier-era verdict (`v3_default`, tabpfn-client 0.3.3) and the 2026-08-06 §14.11 AUC/Brier rescore (TabPFN AUC #1 on all 6 classification datasets).
+Last updated: 2026-08-07. Findings current as of the 2026-08 frontier-era verdict (`v3_default`, tabpfn-client 0.3.3), the 2026-08-06 §14.11 AUC/Brier rescore (TabPFN AUC #1 on all 6 classification datasets) and the 2026-08-07 §14.12 ranking-robustness battery (PR AUC #1 on all 6).
